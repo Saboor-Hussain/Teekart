@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - TeeKart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+        }
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        .product-table th, .product-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .product-table th {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">TeeKart</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+        <h1>Admin Dashboard</h1>
+        
+        <div style="margin-top: 2rem; background: white; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+            <h2 style="margin-bottom: 1.5rem;">Add New Product</h2>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price ($)</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+        </div>
+
+        <h2 style="margin-top: 3rem;">Current Products</h2>
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="adminProductTableBody">
+                <!-- Populated by JS -->
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        // Simple Admin Script (Inline for simplicity in this file, or could be in script.js)
+        // Re-using the products array from script.js would require exporting/importing or shared scope.
+        // For this simple static setup, we'll just mock it again or load from localStorage if we implemented that.
+        
+        // For now, let's just show a static list or fetch from the main script if we structured it that way.
+        // Since script.js is not a module, we can access 'products' if we include it.
+    </script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Admin specific logic
+        const tableBody = document.getElementById('adminProductTableBody');
+        
+        function renderAdminTable() {
+            if (!tableBody) return;
+            // 'products' is available from script.js
+            tableBody.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>$${p.price.toFixed(2)}</td>
+                    <td><button style="color: red; border: none; background: none; cursor: pointer;">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAdminTable);
+
+        document.getElementById('addProductForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Add product functionality would go here (requires backend or localStorage implementation)');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TeeKart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .checkout-form {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+        }
+
+        .order-summary {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            height: fit-content;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--border-light);
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar animate-fade-in">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="TeeKart" style="height: 60px;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="new-arrivals.html">New Arrivals</a>
+                <a href="collections.html">Collections</a>
+                <a href="products.html">Shop</a>
+            </div>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link" style="position: relative; color: var(--primary-color);">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+        <h1>Checkout</h1>
+
+        <div class="checkout-grid">
+            <div class="checkout-form">
+                <h2>Shipping Details</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Saboor Hussain">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="saboorhussain@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Shipping Address</label>
+                        <textarea id="address" rows="3" required
+                            placeholder="Gulistan-e-jauhar, Block-16, Karachi"></textarea>
+                    </div>
+                    <!-- Payment is mocked for now -->
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div
+                            style="padding: 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); background: #f9fafb;">
+                            <i class="fas fa-money-bill-wave"></i> Cash on Delivery (COD)
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div id="checkout-items">
+                    <!-- Items populated by JS -->
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="checkout-total">Rs. 0</span>
+                </div>
+                <button type="submit" form="checkoutForm" id="placeOrderBtn" class="btn btn-primary btn-block"
+                    style="margin-top: 1.5rem;">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/logo.png" alt="TeeKart" style="height: 60px; border-radius: 8px;">
+                    </a>
+                    <p>Elevating everyday essentials with premium quality and sustainable practices. Designed for the
+                        modern minimalist.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TeeKart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>

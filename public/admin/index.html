@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TeeKart</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: #1e1e1e;
+            /* Dark sidebar */
+            color: #e5e5e5;
+            padding: 2rem;
+        }
+
+        .sidebar .logo {
+            color: white;
+            display: block;
+            margin-bottom: 3rem;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #a3a3a3;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item i {
+            width: 24px;
+        }
+
+        .main-content {
+            background: #f9fafb;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111827;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Tee<span>Kart</span> Admin</a>
+            <nav>
+                <a href="index.html" class="nav-item active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="products.html" class="nav-item"><i class="fas fa-tshirt"></i> Products</a>
+                <a href="categories.html" class="nav-item"><i class="fas fa-tags"></i> Categories</a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-shopping-bag"></i> Orders</a>
+                <a href="#" onclick="logout()" class="nav-item" style="margin-top: auto;"><i
+                        class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1 style="margin-bottom: 1.5rem;">Dashboard Overview</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value" id="stat-revenue">Rs. 0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-value" id="stat-orders">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-value" id="stat-products">0</div>
+                </div>
+            </div>
+
+            <!-- Recent Orders (Placeholder) -->
+            <div
+                style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h2>Quick Actions</h2>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                    <a href="products.html" class="btn btn-primary">Add Product</a>
+                    <a href="categories.html" class="btn btn-outline">Manage Categories</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        // Dashboard specific logic
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                document.getElementById('stat-revenue').textContent = `Rs. ${data.revenue.toFixed(0)}`;
+                document.getElementById('stat-orders').textContent = data.orders;
+                document.getElementById('stat-products').textContent = data.products;
+            } catch (e) { console.error(e); }
+        }
+        loadStats();
+    </script>
+</body>
+
+</html>

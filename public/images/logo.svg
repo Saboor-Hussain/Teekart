@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+  <!-- Icon: Stylized T-Shirt / Cart -->
+  <g transform="translate(10, 10)">
+    <!-- T-Shirt Outline -->
+    <path d="M15,10 L30,10 L35,25 L45,25 L50,10 L65,10 L65,55 L15,55 Z" fill="none" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Cart Wheels -->
+    <circle cx="25" cy="60" r="4" fill="#3b82f6"/>
+    <circle cx="55" cy="60" r="4" fill="#3b82f6"/>
+  </g>
+  
+  <!-- Text: Tee -->
+  <text x="80" y="55" font-family="'Inter', sans-serif" font-weight="800" font-size="48" fill="#0f172a">Tee</text>
+  
+  <!-- Text: Kart -->
+  <text x="165" y="55" font-family="'Inter', sans-serif" font-weight="800" font-size="48" fill="#3b82f6">Kart</text>
+  
+  <!-- Period -->
+  <circle cx="270" cy="50" r="5" fill="#3b82f6"/>
+</svg>

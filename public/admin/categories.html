@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories - TeeKart Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: #1e1e1e;
+            color: #e5e5e5;
+            padding: 2rem;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #a3a3a3;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .main-content {
+            background: #f9fafb;
+            padding: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f3f4f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo" style="color:white; display:block; margin-bottom:3rem;">Tee<span>Kart</span>
+                Admin</a>
+            <nav>
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="products.html" class="nav-item"><i class="fas fa-tshirt"></i> Products</a>
+                <a href="categories.html" class="nav-item active"><i class="fas fa-tags"></i> Categories</a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-shopping-bag"></i> Orders</a>
+                <a href="#" onclick="logout()" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>Categories</h1>
+                <div>
+                    <input type="text" id="newCatName" placeholder="New Category Name"
+                        style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                    <button onclick="addCategory()" class="btn btn-primary">Add</button>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="cat-list">
+                    <!-- JS -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        async function loadCategories() {
+            const res = await fetch('/api/categories');
+            const data = await res.json();
+            const tbody = document.getElementById('cat-list');
+            tbody.innerHTML = data.map(c => `
+                <tr>
+                    <td>${c.id}</td>
+                    <td>${c.name}</td>
+                    <td>
+                        <button onclick="deleteCategory(${c.id})" style="color: red; cursor: pointer; background:none; border:none;">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function addCategory() {
+            const name = document.getElementById('newCatName').value;
+            if (!name) return;
+            await fetch('/api/categories', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            document.getElementById('newCatName').value = '';
+            loadCategories();
+        }
+
+        async function deleteCategory(id) {
+            if (confirm("Delete category?")) {
+                await fetch(`/api/categories/${id}`, { method: 'DELETE' });
+                loadCategories();
+            }
+        }
+
+        loadCategories();
+    </script>
+</body>
+
+</html>

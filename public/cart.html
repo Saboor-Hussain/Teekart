@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - TeeKart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-table-wrapper {
+            background-color: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+
+        table.cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .qty-input {
+            width: 60px;
+            padding: 0.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .btn-remove {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-remove:hover {
+            text-decoration: underline;
+        }
+
+        .cart-summary {
+            background-color: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar animate-fade-in">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="TeeKart" style="height: 60px;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="new-arrivals.html">New Arrivals</a>
+                <a href="collections.html">Collections</a>
+                <a href="products.html">Shop</a>
+            </div>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link" style="position: relative; color: var(--primary-color);">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span id="cart-count"
+                        style="display: none; position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <h1 style="margin-bottom: 2rem;">Your Cart</h1>
+
+        <div id="cart-content">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/logo.png" alt="TeeKart" style="height: 60px; border-radius: 8px;">
+                    </a>
+                    <p>Elevating everyday essentials with premium quality and sustainable practices. Designed for the
+                        modern minimalist.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TeeKart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        // Inline script to render cart specifically for this page
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cart-content');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 4rem 0;">
+                        <h2>Your cart is empty</h2>
+                        <a href="products.html" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            container.innerHTML = `
+                <div class="cart-table-wrapper">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Size</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${cart.map(item => `
+                                <tr>
+                                    <td>
+                                        <div class="cart-item-info">
+                                            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                                            <span>${item.name}</span>
+                                        </div>
+                                    </td>
+                                    <td>${item.size}</td>
+                                    <td>Rs. ${parseFloat(item.price).toFixed(0)}</td>
+                                    <td>
+                                        <input type="number" class="qty-input" value="${item.quantity}" min="1" 
+                                            onchange="updateQuantity('${item.cartId}', this.value)">
+                                    </td>
+                                    <td>Rs. ${(item.price * item.quantity).toFixed(0)}</td>
+                                    <td>
+                                        <button class="btn-remove" onclick="removeFromCart('${item.cartId}')">Remove</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>Rs. ${total.toFixed(0)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>Rs. ${total.toFixed(0)}</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top: 1.5rem; text-align: center; display: block; text-decoration: none;">Proceed to Checkout</a>
+                </div>
+            `;
+        }
+
+        // Initial render
+        renderCart();
+    </script>
+</body>
+
+</html>

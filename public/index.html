@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeeKart - Premium Apparel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar animate-fade-in">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="TeeKart" style="height: 60px;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="new-arrivals.html">New Arrivals</a>
+                <a href="collections.html">Collections</a>
+                <a href="products.html">Shop</a>
+            </div>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link" style="position: relative; color: var(--primary-color);">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span id="cart-count"
+                        style="display: none; position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate-fade-up">Style That Speaks<br>Without Words.</h1>
+                <p class="animate-fade-up delay-100">Discover our exclusive collection of premium cotton t-shirts.</p>
+                <div class="hero-buttons animate-fade-up delay-200">
+                    <a href="products.html" class="btn btn-primary">Shop Collection</a>
+                    <a href="#" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image-container animate-fade-in delay-300">
+                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Premium T-Shirt Model">
+            </div>
+        </div>
+    </header>
+
+    <section class="features animate-fade-up delay-400">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Free Shipping</h3>
+                        <p>On orders over Rs. 200</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Easy Returns</h3>
+                        <p>30-day money back guarantee</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Secure Payment</h3>
+                        <p>100% secure checkout</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Eco-Friendly</h3>
+                        <p>Sustainable materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Trending Now</h2>
+            <p class="section-subtitle">Our most popular picks this week. Fresh styles added daily.</p>
+
+            <div class="products-grid" id="featured-products">
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="products.html" class="btn btn-outline">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/logo.png" alt="TeeKart" style="height: 60px; border-radius: 8px;">
+                    </a>
+                    <p>Elevating everyday essentials with premium quality and sustainable practices.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TeeKart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - TeeKart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar animate-fade-in">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="TeeKart" style="height: 60px;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="new-arrivals.html">New Arrivals</a>
+                <a href="collections.html">Collections</a>
+                <a href="products.html">Shop</a>
+            </div>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link" style="position: relative; color: var(--primary-color);">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="shop-header">
+        <div class="container">
+            <h1>Our Collections</h1>
+            <p>Explore our wide range of categories.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div id="collections-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/logo.png" alt="TeeKart" style="height: 60px; border-radius: 8px;">
+                    </a>
+                    <p>Elevating everyday essentials with premium quality and sustainable practices. Designed for the
+                        modern minimalist.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TeeKart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const grid = document.getElementById('collections-grid');
+            if (grid) {
+                try {
+                    const res = await fetch('/api/categories');
+                    const categories = await res.json();
+
+                    grid.innerHTML = categories.map(cat => `
+                        <a href="products.html?category=${encodeURIComponent(cat.name)}" style="text-decoration: none; color: inherit;">
+                            <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; transition: transform 0.2s;">
+                                <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                                    <i class="fas fa-tags"></i>
+                                </div>
+                                <h3 style="margin-bottom: 0.5rem;">${cat.name}</h3>
+                                <p style="color: var(--text-muted);">${cat.description || 'Explore products'}</p>
+                            </div>
+                        </a>
+                    `).join('');
+                } catch (e) {
+                    grid.innerHTML = '<p>Failed to load collections.</p>';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
